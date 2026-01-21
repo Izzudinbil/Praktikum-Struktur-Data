@@ -1,0 +1,22 @@
+#ifndef LINKEDLIST_H
+#define LINKEDLIST_H
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;     
+    Node* next;    
+};
+
+// struktur linked list
+struct LinkedList{
+    Node* head;
+};
+
+// ===Fungsi ADT===
+void createList(LinkedList &L);
+void Insert(LinkedList &L, int value);
+void Display(LinkedList L);
+void Search(LinkedList L, int key);
+
+#endif

@@ -1,0 +1,59 @@
+procedure deleteFirst (In/Out L: List, Out p: address) 
+
+Kamus
+    { tidak ada kamus lokal }
+
+Algoritma
+    p ← first(L)
+    first(L) ← next(p)
+    prev(first(L)) ← NIL
+    next(p) ← NIL
+
+procedure deleteAfter (In q: address, Out p: address) 
+
+Kamus
+    { tidak ada kamus lokal }
+
+Algoritma
+    p ← next(q)
+    next(q) ← next(p)
+    prev(next(p)) ← q
+    next(p) ← NIL
+    prev(p) ← NIL
+
+procedure deleteLast (In/Out L: List, Out p: address) 
+
+Kamus
+    { tidak ada kamus lokal }
+
+Algoritma
+    p ← last(L)
+    last(L) ← prev(p)
+    next(last(L)) ← NIL
+    prev(p) ← NIL
+
+procedure removeAkun (In username: String, In/Out L: List) 
+
+Kamus
+    p: Address
+    q: Address
+    deletedElm: Address
+
+Algoritma
+    p ← findAkun(username, L)
+    if (p != NIL) then
+        if (p = first(L)) AND (p = last(L)) then { Kasus 1: Hanya satu elemen }
+            first(L) ← NIL
+            last(L) ← NIL
+        else if (p = first(L)) then { Kasus 2: Elemen pertama }
+            deleteFirst(L, deletedElm)
+        else if (p = last(L)) then { Kasus 3: Elemen terakhir }
+            deleteLast(L, deletedElm)
+        else { Kasus 4: Elemen di tengah }
+            q ← prev(p)
+            deleteAfter(q, deletedElm)
+        endif
+        DEALLOCATE(p)
+    else
+        output "Account with username " + username + " not found."
+    endif
